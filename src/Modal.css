@@ -1,0 +1,13 @@
+.kc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.kc-modal {
+  padding: 1.5rem;
+  background: #fff;
+}
