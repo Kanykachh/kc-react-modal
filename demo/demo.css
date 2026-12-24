@@ -1,0 +1,12 @@
+/* Exemple de personnalisation avec les variables CSS du composant */
+.demo-custom-modal {
+  --kc-modal-background: #5a6f08;
+  --kc-modal-color: #fff;
+  --kc-modal-radius: 0;
+  --kc-modal-close-background: #fff;
+  --kc-modal-close-color: #5a6f08;
+}
+
+.demo-custom-overlay {
+  --kc-modal-overlay-color: rgba(90, 111, 8, 0.4);
+}

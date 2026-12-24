@@ -1,6 +1,6 @@
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { useEscapeKey } from './hooks'
+import { trapFocus, useBodyScrollLock, useEscapeKey, useFocusReturn } from './hooks'
 import './Modal.css'
 
 /**
@@ -16,6 +16,8 @@ import './Modal.css'
  * @param {boolean} [props.showCloseButton=true] - affiche le bouton de fermeture (×)
  * @param {boolean} [props.closeOnEscape=true] - ferme la modale avec la touche Échap
  * @param {boolean} [props.closeOnOverlayClick=true] - ferme la modale au clic sur le fond
+ * @param {string} [props.className] - classe ajoutée à la boîte de la modale, pour changer son style
+ * @param {string} [props.overlayClassName] - classe ajoutée au fond, pour changer son style
  */
 export function Modal({
   isOpen,
@@ -27,10 +29,15 @@ export function Modal({
   showCloseButton = true,
   closeOnEscape = true,
   closeOnOverlayClick = true,
+  className = '',
+  overlayClassName = '',
 }) {
   const titleId = useId()
+  const dialogRef = useRef(null)
   // Les hooks sont appelés avant le "return null" : React exige toujours le même ordre
   useEscapeKey(isOpen && closeOnEscape, onClose)
+  useBodyScrollLock(isOpen)
+  useFocusReturn(isOpen, dialogRef)
 
   if (!isOpen) {
     return null
@@ -45,13 +52,17 @@ export function Modal({
 
   // Le portail place la modale à la fin de <body>, au-dessus du reste de la page
   return createPortal(
-    <div className="kc-modal-overlay" onClick={handleOverlayClick}>
+    <div className={`kc-modal-overlay ${overlayClassName}`.trim()} onClick={handleOverlayClick}>
       <div
-        className="kc-modal"
+        ref={dialogRef}
+        className={`kc-modal ${className}`.trim()}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : ariaLabel}
+        // tabIndex -1 : la boîte peut recevoir le focus par le code, sans être dans l'ordre de Tab
+        tabIndex={-1}
+        onKeyDown={(event) => trapFocus(event, dialogRef.current)}
       >
         {showCloseButton && (
           <button

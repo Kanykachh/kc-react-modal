@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Modal } from '../src'
+import './demo.css'
 
 // Page de démonstration, utilisée en développement (non publiée sur npm)
 function Demo() {
@@ -18,8 +19,13 @@ function Demo() {
         </button>{' '}
         <button type="button" onClick={() => setOpenModal('locked')}>
           No Escape, no overlay click
+        </button>{' '}
+        <button type="button" onClick={() => setOpenModal('custom')}>
+          Custom style
         </button>
       </p>
+      {/* Contenu long pour vérifier que la page ne défile pas derrière la modale */}
+      <div style={{ height: '150vh' }} />
 
       <Modal isOpen={openModal === 'simple'} onClose={close} ariaLabel="Confirmation">
         Employee Created!
@@ -37,6 +43,19 @@ function Demo() {
         closeOnOverlayClick={false}
       >
         <p>This modal only closes with its button.</p>
+        <button type="button" onClick={close}>
+          I understand
+        </button>
+      </Modal>
+
+      <Modal
+        isOpen={openModal === 'custom'}
+        onClose={close}
+        title="Custom style"
+        className="demo-custom-modal"
+        overlayClassName="demo-custom-overlay"
+      >
+        <p>Colors and radius changed with CSS variables.</p>
       </Modal>
     </main>
   )

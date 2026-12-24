@@ -1,45 +1,62 @@
-/* Style proche de l'ancienne modale jQuery (boîte blanche, bouton rond en haut à droite) */
+/*
+ * Style proche de l'ancienne modale jQuery (boîte blanche, bouton rond en haut à droite).
+ * Chaque valeur passe par une variable CSS : on peut la changer sans réécrire les règles,
+ * par exemple .ma-modale { --kc-modal-radius: 0; } (voir le README).
+ */
 
 .kc-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--kc-modal-z-index, 1000);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--kc-modal-overlay-color, rgba(0, 0, 0, 0.75));
 }
 
 .kc-modal {
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-width: 500px;
-  padding: 1.5rem 2rem;
-  color: #222;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 0 10px #000;
+  max-width: var(--kc-modal-max-width, 500px);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: var(--kc-modal-padding, 1.5rem 2rem);
+  font-family: var(--kc-modal-font-family, inherit);
+  color: var(--kc-modal-color, #222);
+  background: var(--kc-modal-background, #fff);
+  border-radius: var(--kc-modal-radius, 8px);
+  box-shadow: var(--kc-modal-shadow, 0 0 10px #000);
+}
+
+/* La boîte reçoit le focus à l'ouverture : pas de contour sur elle, seulement sur les boutons */
+.kc-modal:focus {
+  outline: none;
 }
 
 .kc-modal-close {
   position: absolute;
-  top: -12px;
-  right: -12px;
+  top: 0.5rem;
+  right: 0.5rem;
   width: 30px;
   height: 30px;
   padding: 0;
   font-size: 1.25rem;
   line-height: 1;
-  color: #fff;
-  background: #222;
-  border: 2px solid #fff;
+  color: var(--kc-modal-close-color, #fff);
+  background: var(--kc-modal-close-background, #222);
+  border: none;
   border-radius: 50%;
   cursor: pointer;
 }
 
+.kc-modal-close:focus-visible {
+  outline: 2px solid var(--kc-modal-close-background, #222);
+  outline-offset: 2px;
+}
+
 .kc-modal-title {
-  margin: 0 0 0.75rem;
+  margin: 0 2.5rem 0.75rem 0;
   font-size: 1.25rem;
 }
