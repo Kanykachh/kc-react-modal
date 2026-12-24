@@ -3,16 +3,40 @@ import { Modal } from '../src'
 
 // Page de démonstration, utilisée en développement (non publiée sur npm)
 function Demo() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [openModal, setOpenModal] = useState(null)
+  const close = () => setOpenModal(null)
 
   return (
-    <main>
+    <main style={{ fontFamily: 'Arial, sans-serif', padding: '2rem' }}>
       <h1>kc-react-modal</h1>
-      <button type="button" onClick={() => setIsOpen(true)}>
-        Open modal
-      </button>
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+      <p>
+        <button type="button" onClick={() => setOpenModal('simple')}>
+          Simple modal
+        </button>{' '}
+        <button type="button" onClick={() => setOpenModal('title')}>
+          Modal with a title
+        </button>{' '}
+        <button type="button" onClick={() => setOpenModal('locked')}>
+          No Escape, no overlay click
+        </button>
+      </p>
+
+      <Modal isOpen={openModal === 'simple'} onClose={close} ariaLabel="Confirmation">
         Employee Created!
+      </Modal>
+
+      <Modal isOpen={openModal === 'title'} onClose={close} title="Employee Created!">
+        <p>The employee has been added to the list.</p>
+      </Modal>
+
+      <Modal
+        isOpen={openModal === 'locked'}
+        onClose={close}
+        title="Read this first"
+        closeOnEscape={false}
+        closeOnOverlayClick={false}
+      >
+        <p>This modal only closes with its button.</p>
       </Modal>
     </main>
   )
